@@ -1949,6 +1949,18 @@ body.form-success-modal-open {
   color: var(--text-dark);
 }
 
+.scholarship-copy a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  word-break: break-word;
+}
+
+.scholarship-copy a:hover {
+  color: var(--blue-dark);
+}
+
 @media (max-width: 760px) {
   .scholarship-layout {
     grid-template-columns: 1fr;
