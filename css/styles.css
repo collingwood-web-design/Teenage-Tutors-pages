@@ -83,7 +83,13 @@ h4 {
 
 .topbar .wrap {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar-actions {
+  display: inline-flex;
   align-items: center;
   gap: 0.55rem;
 }
@@ -97,6 +103,38 @@ h4 {
   width: 16px;
   height: auto;
   filter: brightness(0) invert(1);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.lang-switch a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+}
+
+.lang-switch a:hover,
+.lang-switch a[aria-current="page"] {
+  color: #fff;
+}
+
+.lang-switch a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lang-switch-sep {
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
 }
 
 /* —— Header / Nav —— */

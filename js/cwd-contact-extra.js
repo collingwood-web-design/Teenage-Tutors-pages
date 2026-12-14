@@ -36,6 +36,12 @@
     ".gif": ["image/gif"],
   };
   var ALLOWED_FILE_SUMMARY = "PDF, Word (DOC or DOCX), RTF, TXT, CSV, JPG, PNG or GIF";
+  var ALLOWED_FILE_SUMMARY_FR =
+    "PDF, Word (DOC ou DOCX), RTF, TXT, CSV, JPG, PNG ou GIF";
+
+  function isFrenchPage() {
+    return (document.documentElement.lang || "").toLowerCase().indexOf("fr") === 0;
+  }
 
   var EMAIL_PATTERN =
     /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
@@ -233,29 +239,49 @@
 
     if (!allowedTypes) {
       if (ext === ".heic" || ext === ".heif") {
-        return (
-          "iPhone photos (HEIC) aren't supported. Please save the photo as a JPG or PDF " +
-          "and choose it again."
-        );
+        return isFrenchPage()
+          ? "Les photos iPhone (HEIC) ne sont pas prises en charge. Veuillez enregistrer la photo en JPG ou PDF, puis la choisir de nouveau."
+          : "iPhone photos (HEIC) aren't supported. Please save the photo as a JPG or PDF and choose it again.";
       }
-      return "This file type isn't supported. Please choose a " + ALLOWED_FILE_SUMMARY + " file.";
+      return isFrenchPage()
+        ? "Ce type de fichier n'est pas pris en charge. Veuillez choisir un fichier " +
+            ALLOWED_FILE_SUMMARY_FR +
+            "."
+        : "This file type isn't supported. Please choose a " + ALLOWED_FILE_SUMMARY + " file.";
     }
     if (file.size === 0) {
-      return "This file is empty. Please choose a different file.";
+      return isFrenchPage()
+        ? "Ce fichier est vide. Veuillez en choisir un autre."
+        : "This file is empty. Please choose a different file.";
     }
     if (file.size > MAX_FILE_BYTES) {
-      return (
-        "This file is larger than 5 MB. Please choose a smaller file before submitting. " +
-        "(“" + file.name + "” is " + formatMegabytes(file.size) + ".)"
-      );
+      return isFrenchPage()
+        ? "Ce fichier dépasse 5 Mo. Veuillez en choisir un plus petit avant d'envoyer. (« " +
+            file.name +
+            " » fait " +
+            formatMegabytes(file.size) +
+            ".)"
+        : "This file is larger than 5 MB. Please choose a smaller file before submitting. (" +
+            "“" +
+            file.name +
+            "” is " +
+            formatMegabytes(file.size) +
+            ".)";
     }
 
     var mime = String(file.type || "").split(";")[0].trim().toLowerCase();
     if (mime && mime !== "application/octet-stream" && allowedTypes.indexOf(mime) === -1) {
-      return (
-        "This file's format doesn't match its “" + ext + "” extension. Please save it as a " +
-        "standard " + ALLOWED_FILE_SUMMARY + " file and choose it again."
-      );
+      return isFrenchPage()
+        ? "Le format de ce fichier ne correspond pas à l'extension « " +
+            ext +
+            " ». Veuillez l'enregistrer dans un format standard (" +
+            ALLOWED_FILE_SUMMARY_FR +
+            "), puis le choisir de nouveau."
+        : "This file's format doesn't match its “" +
+            ext +
+            "” extension. Please save it as a standard " +
+            ALLOWED_FILE_SUMMARY +
+            " file and choose it again.";
     }
     return "";
   }
@@ -272,6 +298,11 @@
       (container && container.getAttribute("data-cwd-required-message"));
     if (custom) {
       return custom;
+    }
+    if (isFrenchPage()) {
+      return el
+        ? "Le champ « " + fieldLabel(root, el) + " » est obligatoire."
+        : "Veuillez choisir au moins une option.";
     }
     return el ? fieldLabel(root, el) + " is required." : "Please choose at least one option.";
   }
@@ -292,6 +323,16 @@
 
     var limit = fieldMaxLength(el);
     if (value.length > limit) {
+      if (isFrenchPage()) {
+        return (
+          "Ce champ est limité à " +
+          limit.toLocaleString("fr-CA") +
+          " caractères. Veuillez le raccourcir " +
+          "(il en compte actuellement " +
+          value.length.toLocaleString("fr-CA") +
+          ")."
+        );
+      }
       return (
         "This field is limited to " + limit.toLocaleString() + " characters. Please shorten it " +
         "(it's currently " + value.length.toLocaleString() + ")."
@@ -301,14 +342,18 @@
     if (type === "email") {
       var at = trimmed.lastIndexOf("@");
       if (trimmed.length > 254 || at > 64 || !EMAIL_PATTERN.test(trimmed)) {
-        return "Please enter a valid email address, for example name@example.com.";
+        return isFrenchPage()
+          ? "Veuillez entrer une adresse courriel valide, par exemple nom@exemple.com."
+          : "Please enter a valid email address, for example name@example.com.";
       }
     }
 
     if (type === "tel") {
       var digits = trimmed.replace(/\D/g, "").length;
       if (!PHONE_CHARS.test(trimmed) || digits < 7 || digits > 15) {
-        return "Please enter a valid phone number, for example (416) 555-0123.";
+        return isFrenchPage()
+          ? "Veuillez entrer un numéro de téléphone valide, par exemple (416) 555-0123."
+          : "Please enter a valid phone number, for example (416) 555-0123.";
       }
     }
 
@@ -554,7 +599,7 @@
     }
 
     root.setAttribute("data-cwd-contact-busy", "1");
-    setStatus(root, "Sending…", false);
+    setStatus(root, isFrenchPage() ? "Envoi en cours…" : "Sending…", false);
 
     var submitBtn = root.querySelector('[type="submit"], button:not([type])');
     if (submitBtn) {
@@ -582,19 +627,29 @@
       var response = await fetch(API_BASE + "/v1/contact", fetchOptions);
 
       if (response.status === 429) {
-        reportError(root, "Please wait a moment before sending again.", "rate_limit");
+        reportError(
+          root,
+          isFrenchPage()
+            ? "Veuillez patienter un moment avant d'envoyer de nouveau."
+            : "Please wait a moment before sending again.",
+          "rate_limit"
+        );
         return;
       }
       if (!response.ok) {
         reportError(
           root,
-          "Sorry, we could not send your message. Please try again later.",
+          isFrenchPage()
+            ? "Désolé, nous n'avons pas pu envoyer votre message. Veuillez réessayer plus tard."
+            : "Sorry, we could not send your message. Please try again later.",
           "server"
         );
         return;
       }
 
-      var successMessage = "Thank you — your message has been sent.";
+      var successMessage = isFrenchPage()
+        ? "Merci — votre message a bien été envoyé."
+        : "Thank you — your message has been sent.";
       setStatus(root, "", false);
       dispatchContactEvent(root, "cwd-contact:success", {
         ok: true,
@@ -607,7 +662,9 @@
     } catch (err) {
       reportError(
         root,
-        "Network error. Please check your connection and try again.",
+        isFrenchPage()
+          ? "Erreur réseau. Veuillez vérifier votre connexion et réessayer."
+          : "Network error. Please check your connection and try again.",
         "network"
       );
     } finally {

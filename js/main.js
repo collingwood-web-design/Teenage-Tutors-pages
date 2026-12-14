@@ -7,13 +7,24 @@
   var mobileNavQuery = window.matchMedia("(max-width: 760px)");
   var label = toggle ? toggle.querySelector(".nav-toggle-label") : null;
 
+  var isFr = (document.documentElement.lang || "").toLowerCase().indexOf("fr") === 0;
+
   function setNavOpen(open) {
     if (!toggle || !nav) return;
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    if (label) label.textContent = open ? "Close" : "Menu";
+    toggle.setAttribute(
+      "aria-label",
+      open
+        ? isFr
+          ? "Fermer le menu"
+          : "Close menu"
+        : isFr
+          ? "Ouvrir le menu"
+          : "Open menu"
+    );
+    if (label) label.textContent = open ? (isFr ? "Fermer" : "Close") : "Menu";
     if (!open) {
       document.querySelectorAll(".site-nav .has-sub.open").forEach(function (item) {
         item.classList.remove("open");
@@ -335,6 +346,7 @@
   (function initFormSuccessModal() {
     var modal = null;
     var lastFocus = null;
+    var fr = (document.documentElement.lang || "").toLowerCase().indexOf("fr") === 0;
 
     function ensureModal() {
       if (modal) {
@@ -351,9 +363,13 @@
       modal.innerHTML =
         '<div class="form-success-modal-backdrop" data-close-modal></div>' +
         '<div class="form-success-modal-card">' +
-        '<button type="button" class="form-success-modal-close" aria-label="Close">&times;</button>' +
+        '<button type="button" class="form-success-modal-close" aria-label="' +
+        (fr ? "Fermer" : "Close") +
+        '">&times;</button>' +
         '<div class="form-success-modal-icon" aria-hidden="true"><i class="fas fa-check"></i></div>' +
-        '<h2 id="form-success-title" class="form-success-modal-title">Message sent!</h2>' +
+        '<h2 id="form-success-title" class="form-success-modal-title">' +
+        (fr ? "Message envoyé!" : "Message sent!") +
+        "</h2>" +
         '<p class="form-success-modal-message"></p>' +
         "</div>";
 
@@ -380,7 +396,11 @@
       var el = ensureModal();
       var text = el.querySelector(".form-success-modal-message");
       if (text) {
-        text.textContent = message || "Thank you — your message has been sent.";
+        text.textContent =
+          message ||
+          (fr
+            ? "Merci — votre message a bien été envoyé."
+            : "Thank you — your message has been sent.");
       }
       lastFocus = document.activeElement;
       el.hidden = false;
