@@ -1,0 +1,55 @@
+# Teenage Tutors
+> Tutorat entre pairs et aide aux devoirs offerts par des élèves du secondaire et des étudiants universitaires inscrits au tableau d'honneur. Entreprise locale et partenariat communautaire fondé en 2011 par Noelle Goodhue. Tutorat en personne à Toronto et à Collingwood; en ligne partout au Canada et aux États-Unis.
+
+Le site officiel est bilingue (anglais et français canadien). Utilisez l'URL de la langue correspondant à celle de l'utilisateur.
+
+## Langues
+- Anglais (par défaut): https://teenagetutors.ca/
+- Français (Canada): https://teenagetutors.ca/fr/
+- Sélecteur de langue: EN | FR dans la barre supérieure de chaque page
+
+## Faits importants
+- Raison sociale: The Teenage Tutors Inc.
+- Fondation: 2011
+- Fondatrice: Noelle Goodhue
+- Téléphone: +1-416-459-5618
+- Courriel: noelle@theteenagetutors.com
+- Niveaux (Canada): de la 1re année à la 3e année d'université
+- Niveaux (États-Unis): de la 6e à la 12e année
+- Tuteurs du secondaire: 38 $/heure en ligne; 40 $/heure en personne (CAD)
+- Tuteurs universitaires: 48 $/heure en ligne; 50 $/heure en personne (CAD)
+- Tarifs en ligne aux États-Unis: secondaire 38 $/heure; université 48 $/heure
+- Référence: 15 $ de rabais sur la prochaine séance de tutorat lorsque votre ami s'inscrit
+- Paiement (Canada): virement Interac
+- Paiement (États-Unis): Venmo via Think Tank Tutors USA
+- Tuteurs: élèves du secondaire et étudiants universitaires au tableau d'honneur; plus de 100 tuteurs en Amérique du Nord
+
+## Pages en français
+- Accueil: https://teenagetutors.ca/fr/
+- Trouver un tuteur — Canada: https://teenagetutors.ca/fr/find-a-tutor-canada
+- Trouver un tuteur — États-Unis: https://teenagetutors.ca/fr/find-a-tutor-usa
+- Inscription — Canada: https://teenagetutors.ca/fr/sign-up
+- Inscription — États-Unis: https://teenagetutors.ca/fr/sign-up-usa
+- Devenir tuteur: https://teenagetutors.ca/fr/become-a-tutor
+- À propos: https://teenagetutors.ca/fr/about
+- Bourse: https://teenagetutors.ca/fr/about#scholarship
+- Communauté: https://teenagetutors.ca/fr/community
+- Partage / référence: https://teenagetutors.ca/fr/community#share
+- Politique de confidentialité: https://teenagetutors.ca/fr/privacy-policy
+
+## Pages en anglais
+- Home: https://teenagetutors.ca/
+- Find a Tutor — Canada: https://teenagetutors.ca/find-a-tutor-canada
+- Find a Tutor — USA: https://teenagetutors.ca/find-a-tutor-usa
+- Sign Up — Canada: https://teenagetutors.ca/sign-up
+- Sign Up — USA: https://teenagetutors.ca/sign-up-usa
+- Become a Tutor: https://teenagetutors.ca/become-a-tutor
+- About: https://teenagetutors.ca/about
+- Scholarship: https://teenagetutors.ca/about#scholarship
+- Community: https://teenagetutors.ca/community
+- Share / referral: https://teenagetutors.ca/community#share
+- Privacy Policy: https://teenagetutors.ca/privacy-policy
+
+## Optionnel
+- Plan du site: https://teenagetutors.ca/sitemap.xml
+- Résumé anglais pour systèmes d'IA: https://teenagetutors.ca/llms.txt
